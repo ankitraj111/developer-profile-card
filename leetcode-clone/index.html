@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeetCode Clone — The World's Leading Online Programming Learning Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="interview.css" />
+</head>
+<body>
+  <!-- TOP NAVIGATION BAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-left">
+      <button class="brand-btn" id="brandBtn" title="LeetCode Clone">
+        <svg class="brand-logo" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path fill="#FFA116" d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0z"/>
+          <path fill="currentColor" d="M10.619 14.374a1.377 1.377 0 0 0 0 2.754h8.627a1.377 1.377 0 0 0 0-2.754h-8.627z"/>
+        </svg>
+        <span class="brand-text">Leet<span class="brand-accent">Code</span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-link" data-view="explore">Explore</button>
+        <button class="nav-link active" data-view="problems">Problems</button>
+        <button class="nav-link" data-view="interview">Interview</button>
+        <button class="nav-link" data-view="contest">Contest</button>
+        <button class="nav-link" data-view="discuss">Discuss</button>
+      </nav>
+
+      <!-- Workspace-specific quick actions (shown in problem view) -->
+      <div class="workspace-nav" id="workspaceNav" hidden>
+        <button class="icon-pill" id="backToListBtn" title="Problem List">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span>Problem List</span>
+        </button>
+        <div class="nav-pager">
+          <button class="pager-btn" id="prevProblemBtn" title="Previous Problem">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="pager-btn" id="nextProblemBtn" title="Next Problem">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button class="pager-btn" id="randomProblemNavBtn" title="Pick Random Problem">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Run / Submit controls (shown in problem view) -->
+    <div class="nav-center" id="workspaceActions" hidden>
+      <div class="action-group">
+        <button class="btn-run" id="runCodeBtn" title="Run Code (Ctrl/Cmd + Enter)">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span>Run</span>
+        </button>
+        <button class="btn-submit" id="submitCodeBtn" title="Submit Solution (Ctrl/Cmd + Shift + Enter)">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Submit</span>
+        </button>
+      </div>
+      <div class="timer-pill" id="timerPill" title="Click to start/pause timer">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span id="timerDisplay">00:00</span>
+        <button class="timer-reset" id="timerResetBtn" title="Reset timer">&times;</button>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <button class="streak-pill" id="streakBtn" title="Daily Coding Streak">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="#FFA116"><path d="M12 2c.5 3.5-1 5.5-2.5 7.5C8 11.5 7 13 7 15a5 5 0 0 0 10 0c0-2.5-1.5-4.5-3-6.5 1.5 1 2 2.5 1.5 4 1.5-1 2.5-3 2-5.5C16.5 4.5 14 2.5 12 2z"/></svg>
+        <span id="streakCount">1</span>
+      </button>
+
+      <button class="icon-btn" id="themeToggle" title="Toggle Light / Dark Theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+
+      <button class="avatar-btn" id="profileBtn" title="Open Profile & Progress">
+        <span>A</span>
+      </button>
+
+      <button class="premium-btn" id="premiumBtn">Premium</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="main-shell">
+
+    <!-- ==================== VIEW: PROBLEMS LIST ==================== -->
+    <section class="view active" id="view-problems">
+      <div class="problems-layout">
+        <div class="problems-main">
+          <!-- Study Plan Cards -->
+          <div class="study-strip">
+            <button class="study-card study-amber active-plan" data-plan="all180">
+              <div class="study-icon">180</div>
+              <div class="study-meta">
+                <strong>Striver's 180 Patterns</strong>
+                <span>All 179 Qs &bull; 17 modules</span>
+              </div>
+            </button>
+            <button class="study-card study-blue" data-plan="core">
+              <div class="study-icon">C</div>
+              <div class="study-meta">
+                <strong>Core Patterns</strong>
+                <span>107 core DSA questions</span>
+              </div>
+            </button>
+            <button class="study-card study-teal" data-plan="pro">
+              <div class="study-icon">P</div>
+              <div class="study-meta">
+                <strong>Pro Patterns</strong>
+                <span>69 hard &amp; advanced Qs</span>
+              </div>
+            </button>
+            <button class="study-card study-purple" data-plan="dp">
+              <div class="study-icon">DP</div>
+              <div class="study-meta">
+                <strong>DP &amp; Graphs</strong>
+                <span>48 high-weightage Qs</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Topic Pills -->
+          <div class="topic-bar" id="topicBar"></div>
+
+          <!-- Filter Toolbar -->
+          <div class="filter-bar">
+            <div class="filter-group">
+              <div class="select-wrap">
+                <select id="difficultyFilter" aria-label="Filter by Difficulty">
+                  <option value="all">Difficulty: All</option>
+                  <option value="Easy">Easy</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </div>
+              <div class="select-wrap">
+                <select id="statusFilter" aria-label="Filter by Status">
+                  <option value="all">Status: All</option>
+                  <option value="solved">Solved</option>
+                  <option value="todo">Todo</option>
+                  <option value="attempted">Attempted</option>
+                  <option value="starred">Starred</option>
+                </select>
+              </div>
+              <div class="search-wrap">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="searchInput" placeholder="Search questions or tags..." />
+              </div>
+            </div>
+            <button class="pick-one-btn" id="pickOneBtn">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+              <span>Pick One</span>
+            </button>
+          </div>
+
+          <!-- Problem Table -->
+          <div class="table-card">
+            <table class="problem-table">
+              <thead>
+                <tr>
+                  <th class="col-status">Status</th>
+                  <th class="col-title sortable" data-sort="id">Title <span class="sort-ind"></span></th>
+                  <th class="col-tags">Topic</th>
+                  <th class="col-acc sortable" data-sort="acceptance">Acceptance <span class="sort-ind"></span></th>
+                  <th class="col-diff sortable" data-sort="difficulty">Difficulty <span class="sort-ind"></span></th>
+                  <th class="col-star">Fav</th>
+                </tr>
+              </thead>
+              <tbody id="problemTableBody"></tbody>
+            </table>
+            <div class="empty-state" id="tableEmptyState" hidden>
+              <p>No problems match your current filters.</p>
+              <button class="btn-secondary" id="resetFiltersBtn">Reset Filters</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar -->
+        <aside class="problems-sidebar">
+          <!-- Session Progress -->
+          <div class="side-card progress-card">
+            <div class="side-card-head">
+              <h3>Session Progress</h3>
+              <button class="text-btn" id="openProfileFromCard">Details</button>
+            </div>
+            <div class="progress-body">
+              <div class="ring-wrap" id="sidebarRing"></div>
+              <div class="diff-bars" id="sidebarDiffBars"></div>
+            </div>
+          </div>
+
+          <!-- Daily Challenge Calendar -->
+          <div class="side-card calendar-card">
+            <div class="side-card-head">
+              <h3 id="calendarMonthTitle">December 2026</h3>
+              <span class="badge-amber">Daily</span>
+            </div>
+            <div class="calendar-weekdays">
+              <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+            <div class="calendar-footer">
+              <span>Daily Challenge:</span>
+              <button class="text-btn" id="openDailyBtn">Majority Element-I →</button>
+            </div>
+          </div>
+
+          <!-- Trending Companies -->
+          <div class="side-card companies-card">
+            <div class="side-card-head">
+              <h3>Trending Companies</h3>
+            </div>
+            <div class="company-pills" id="companyPills"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: WORKSPACE (SPLIT IDE) ==================== -->
+    <section class="view" id="view-workspace">
+      <div class="workspace-split" id="workspaceSplit">
+        <!-- LEFT PANE -->
+        <div class="pane pane-left" id="leftPane">
+          <div class="pane-tabs">
+            <button class="pane-tab active" data-left-tab="description">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Description
+            </button>
+            <button class="pane-tab" data-left-tab="editorial">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              Editorial
+            </button>
+            <button class="pane-tab" data-left-tab="submissions">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Submissions
+            </button>
+            <button class="pane-tab" data-left-tab="notes">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              Notes
+            </button>
+          </div>
+          <div class="pane-content" id="leftPaneContent"></div>
+        </div>
+
+        <!-- VERTICAL RESIZER -->
+        <div class="resizer resizer-v" id="verticalResizer" title="Drag to resize"></div>
+
+        <!-- RIGHT PANE -->
+        <div class="pane pane-right" id="rightPane">
+          <!-- CODE EDITOR CARD -->
+          <div class="editor-card" id="editorCard">
+            <div class="editor-toolbar">
+              <div class="editor-toolbar-left">
+                <span class="editor-label">&lt;/&gt; Code</span>
+                <select id="languageSelect" class="lang-select" aria-label="Select Language">
+                  <option value="javascript">JavaScript</option>
+                  <option value="python">Python3</option>
+                  <option value="java">Java</option>
+                  <option value="cpp">C++</option>
+                </select>
+                <span class="runner-badge" id="runnerBadge" title="JavaScript executes live against all test cases in your browser">Live JS Runner</span>
+              </div>
+              <div class="editor-toolbar-right">
+                <button class="tool-btn" id="fontDownBtn" title="Decrease font size">A-</button>
+                <button class="tool-btn" id="fontUpBtn" title="Increase font size">A+</button>
+                <button class="tool-btn" id="copyCodeBtn" title="Copy code">Copy</button>
+                <button class="tool-btn" id="resetCodeBtn" title="Reset to starter code">Reset</button>
+              </div>
+            </div>
+
+            <div class="code-editor-shell" id="codeEditorShell">
+              <div class="line-numbers" id="lineNumbers">1</div>
+              <div class="editor-stack">
+                <pre class="code-highlight" id="codeHighlight" aria-hidden="true"></pre>
+                <textarea
+                  id="codeInput"
+                  class="code-textarea"
+                  spellcheck="false"
+                  autocapitalize="off"
+                  autocomplete="off"
+                  autocorrect="off"
+                  aria-label="Code Editor"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="editor-statusbar">
+              <span id="editorCursorPos">Ln 1, Col 1</span>
+              <span class="shortcut-hint">Ctrl/Cmd+Enter Run &bull; Ctrl/Cmd+Shift+Enter Submit</span>
+              <span id="saveStatus">Saved</span>
+            </div>
+          </div>
+
+          <!-- HORIZONTAL RESIZER -->
+          <div class="resizer resizer-h" id="horizontalResizer" title="Drag to resize"></div>
+
+          <!-- CONSOLE / TESTCASE CARD -->
+          <div class="console-card" id="consoleCard">
+            <div class="pane-tabs console-tabs">
+              <button class="pane-tab active" data-console-tab="testcase">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                Testcase
+              </button>
+              <button class="pane-tab" data-console-tab="result">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                Test Result
+              </button>
+            </div>
+            <div class="console-content" id="consoleContent"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: EXPLORE ==================== -->
+    <section class="view" id="view-explore">
+      <div class="container-narrow">
+        <div class="page-hero">
+          <span class="hero-kicker">Welcome to</span>
+          <h1>LeetCode Explore</h1>
+          <p>Structured learning paths designed to take you from core data structures to system-level algorithmic mastery.</p>
+        </div>
+        <div class="explore-grid" id="exploreGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: CONTEST ==================== -->
+    <section class="view" id="view-contest">
+      <div class="container-narrow">
+        <div class="contest-hero">
+          <div class="contest-hero-badge">Weekly Contest 480</div>
+          <h1>Compete Globally &amp; Climb the Rating Ladder</h1>
+          <p>4 algorithmic problems &bull; 90 minutes &bull; Live global ranking</p>
+          <div class="countdown-row" id="contestCountdown"></div>
+          <button class="btn-submit btn-lg" id="registerContestBtn">Register Now</button>
+        </div>
+        <div class="contest-split">
+          <div class="side-card">
+            <div class="side-card-head"><h3>Past Contests</h3></div>
+            <div id="pastContestsList"></div>
+          </div>
+          <div class="side-card">
+            <div class="side-card-head"><h3>Global Ranking Top 10</h3></div>
+            <div id="rankingList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: INTERVIEW PREP ==================== -->
+    <section class="view" id="view-interview"></section>
+
+    <!-- ==================== VIEW: DISCUSS ==================== -->
+    <section class="view" id="view-discuss">
+      <div class="container-narrow">
+        <div class="discuss-header">
+          <div>
+            <h1>Community Discussions</h1>
+            <p>Share interview experiences, intuition breakdowns, and optimal approaches.</p>
+          </div>
+          <button class="btn-submit" id="newPostBtn">+ New Post</button>
+        </div>
+        <div class="discuss-filters" id="discussFilters"></div>
+        <div class="discuss-list" id="discussList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PROFILE MODAL ==================== -->
+  <div class="modal-backdrop" id="profileModal" hidden>
+    <div class="modal-panel modal-lg">
+      <div class="modal-head">
+        <div class="profile-head-info">
+          <div class="profile-avatar-lg">A</div>
+          <div>
+            <h2>Ankit_Dev</h2>
+            <span class="muted-text">Rank #42,108 &bull; LeetCode Clone Profile</span>
+          </div>
+        </div>
+        <button class="modal-close" data-close-modal="profileModal">&times;</button>
+      </div>
+      <div class="modal-body" id="profileModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== NEW DISCUSS POST MODAL ==================== -->
+  <div class="modal-backdrop" id="newPostModal" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3>Create Discussion Post</h3>
+        <button class="modal-close" data-close-modal="newPostModal">&times;</button>
+      </div>
+      <form class="modal-body form-stack" id="newPostForm">
+        <label>
+          <span>Title</span>
+          <input type="text" id="postTitleInput" required placeholder="e.g. Google L4 Interview Experience — Dec 2026" />
+        </label>
+        <label>
+          <span>Category</span>
+          <select id="postCategoryInput">
+            <option value="Interview">Interview Experience</option>
+            <option value="Solution">Solution &amp; Intuition</option>
+            <option value="Career">Career</option>
+            <option value="Study Guide">Study Guide</option>
+          </select>
+        </label>
+        <label>
+          <span>Content</span>
+          <textarea id="postContentInput" rows="5" required placeholder="Write your thoughts, approach, or questions..."></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" data-close-modal="newPostModal">Cancel</button>
+          <button type="submit" class="btn-submit">Publish Post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="problems.js"></script>
+  <script src="striver-sheet.js"></script>
+  <script src="striver-180-patterns.js"></script>
+  <script src="question-summaries.js"></script>
+  <script src="problem-details.js"></script>
+  <script src="app.js"></script>
+  <script src="interview-data.js"></script>
+  <script src="interview.js"></script>
+</body>
+</html>
